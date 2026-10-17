@@ -28,7 +28,7 @@ One skill for the full prompt lifecycle — author, audit, compress/restyle, eva
 
 ## Conventions
 
-- **The `.prompt` file-mode convention is owned here**: `{name}.md.prompt` spec, `.{name}.md/` variants dir (baseline retained forever), `{name}.md` best-eval symlink (pin overrides). Spec: [references/optimize/file-mode-convention.md](references/optimize/file-mode-convention.md).
+- **The `.prompt` file-mode convention is owned here**: `{name}.md.prompt` spec, `.{name}.md/` variants dir (baseline retained forever), `{name}.md` best-eval symlink (pin overrides). Spec: [references/optimize/file-mode-convention.md](optimize/file-mode-convention.md).
 - **NPL MCP is optional and detect-or-degrade**: check `NPLLoad`/`NPLSpec` availability first; fall back to the local syntax reference. Do not use `$NPL_ORG`/`$NPL_PROJECT` env vars as detection signals — those belong to tobor session services.
 - **Research citations are page-anchored**: `papers/<file>.pdf p.N` via the digest notes; never cite a paper without having read the page.
 - **Never print secret values** surfaced in prompts under audit; report location + shape only.
