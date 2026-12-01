@@ -30,7 +30,7 @@ eval:
      Name the criteria families — behavior fidelity, fact recall, cost — and their weights.>
   pass_threshold: 0.8                 # min weighted normalized score (0.8 recommended for behavior-critical prompts)
   # required_pass: [<criterion>]      # criteria that must EACH clear the bar (e.g. compliance)
-  dataset:                            # inline scenarios now; future: dataset_links to codefre.sh
+  dataset:                            # inline scenarios now; future: dataset_links to hosted datasets
     - id: <case-id>
       input: >
         <the scenario / user message the prompt-under-test will face>

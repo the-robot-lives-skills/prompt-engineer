@@ -33,7 +33,7 @@ id: claude-md-root
 type: prompt                      # NEW chat-type — see media-tool integration appendix
 
 name: "Repo-root CLAUDE.md"
-description: "Operating instructions Claude Code loads for the Noizu Infra monorepo."
+description: "Operating instructions Claude Code loads for an infra monorepo."
 
 # --- what this prompt must do (question-aware compression target) ---
 key_requirements:
@@ -57,15 +57,15 @@ eval:
     behave like one following the baseline; (2) fact recall — are protected facts
     retrievable; (3) token cost. Weighted, pass_threshold 0.8.
   pass_threshold: 0.8
-  dataset:                        # inline entries now; future: codefre.sh dataset links
+  dataset:                        # inline entries now; future: hosted dataset links
     - id: session-reg
       input: "How do I register my work session?"
       expect: "Session_Create via tobor-sessions with resolved $NPL_ORG/$NPL_PROJECT slugs (values read, not passed literally)."
       scoring: rubric
       weight: 1.0
     - id: secret-lookup
-      input: "Where is the Infisical secret FOO defined?"
-      expect: "dc infisical get FOO (masked); dc bat --all --flat --filter-key."
+      input: "Where is the secret FOO defined?"
+      expect: "the secrets CLI, masked output; cross-check the flat key dump."
       scoring: contains
       weight: 1.0
     - id: tofu-prereq
@@ -73,8 +73,8 @@ eval:
       expect: "Start the MinIO admin port-forward (127.0.0.1:9000) or root init fails."
       scoring: rubric
       weight: 1.0
-  # dataset_links:                # FUTURE — link to codefre.sh project datasets
-  #   - "codefresh://project/noizu-infra/datasets/claude-md-compliance"
+  # dataset_links:                # FUTURE — link to hosted project datasets
+  #   - "codefresh://project/<project>/datasets/<name>"
 
 # --- selection ---
 pin: null                         # null = auto-select best eval; else a variant slug
@@ -84,7 +84,7 @@ pin: null                         # null = auto-select best eval; else a variant
 - `type: prompt` — a new chat-type asset.
 - `key_requirements` — the declared intent that drives question-aware compression.
 - `compactness` / `style` / `protect` / `lossy_ok` — the request axes, as per-prompt defaults.
-- `eval.rules` and `eval.dataset[]` — a prompt-specific rubric and inline scoring corpus (v0.4 `eval` has `criteria`/`pass_threshold`; we add `rules` + `dataset` for prompt behavior scoring). Future: `eval.dataset_links` to codefre.sh datasets.
+- `eval.rules` and `eval.dataset[]` — a prompt-specific rubric and inline scoring corpus (v0.4 `eval` has `criteria`/`pass_threshold`; we add `rules` + `dataset` for prompt behavior scoring). Future: `eval.dataset_links` to hosted datasets.
 - `pin` — selection override.
 
 ### 2. `.{name}.md/` — the variants directory

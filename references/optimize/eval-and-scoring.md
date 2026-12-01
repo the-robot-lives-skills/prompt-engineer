@@ -26,7 +26,7 @@ Rubric-writing rules:
 
 ## Dataset entry format
 
-Each dataset entry is a scenario that probes one behavior. Inline in the `.prompt` spec's `eval.dataset[]` now; future: `dataset_links` to codefre.sh project datasets.
+Each dataset entry is a scenario that probes one behavior. Inline in the `.prompt` spec's `eval.dataset[]` now; future: `dataset_links` to hosted project datasets.
 
 ```yaml
 - id: tofu-prereq                 # stable, referenceable

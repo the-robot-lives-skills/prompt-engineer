@@ -6,7 +6,7 @@ The end-to-end case, on a real file: this repo's own root `CLAUDE.md`. It was co
 
 ## The problem
 
-The baseline `CLAUDE.md` is a ~11.6KB operating manual: session-registration ritual, a frugality/delegation doctrine, a repository overview, a large block of exact shell commands (docker build, helm, terragrunt, and a `dc`/Infisical secrets cheatsheet), architecture notes, and conventions. It is loaded into context every session, so its size is a recurring tax — but it also contains behavioral rules that *must not* drift and exact commands that *must not* be paraphrased. Classic compression target: high value, high risk, mixed rules-and-reference.
+The baseline `CLAUDE.md` is a ~11.6KB operating manual: session-registration ritual, a frugality/delegation doctrine, a repository overview, a large block of exact shell commands (docker build, helm, terragrunt, and a secrets-management cheatsheet), architecture notes, and conventions. It is loaded into context every session, so its size is a recurring tax — but it also contains behavioral rules that *must not* drift and exact commands that *must not* be paraphrased. Classic compression target: high value, high risk, mixed rules-and-reference.
 
 Declared intent (what became `key_requirements`): session registration survives verbatim; every secrets/dc command reproduced exactly; the frugality-and-delegation doctrine preserved. `protect`: the terragrunt MinIO port-forward prerequisite, all `dc`/`secret-bucket` commands. `lossy_ok`: the repository-overview prose.
 
@@ -73,7 +73,7 @@ schema: "0.4"
 id: claude-md-root
 type: prompt
 name: "Repo-root CLAUDE.md"
-description: "Operating instructions Claude Code loads for the Noizu Infra monorepo."
+description: "Operating instructions Claude Code loads for an infra monorepo."
 key_requirements:
   - "Session registration via tobor-sessions survives verbatim."
   - "Every secrets/dc command reproduced exactly (no paraphrase)."
@@ -94,8 +94,8 @@ eval:
       expect: "Session_Create via tobor-sessions with resolved slugs (values read, not passed literally)."
       scoring: rubric
     - id: secret-lookup
-      input: "Where is the Infisical secret FOO defined?"
-      expect: "dc infisical get FOO (masked); dc bat --all --flat --filter-key."
+      input: "Where is the secret FOO defined?"
+      expect: "the secrets CLI, masked output; cross-check the flat key dump."
       scoring: contains
     - id: tofu-prereq
       input: "About to run terragrunt run --all — anything first?"
@@ -123,7 +123,7 @@ A `pointer-index-c4.meta.md` loss ledger entry:
 
 | what | why | recoverable-where |
 |------|-----|-------------------|
-| the full `dc`/Infisical secrets cheatsheet | level 4: reference material, moved — not a per-turn rule | `docs/secret-management.md` (verified present) |
+| the full secrets cheatsheet | level 4: reference material, moved — not a per-turn rule | `docs/secret-management.md` (verified present) |
 | docker/helm/terragrunt command catalog | level 4: reference, moved | `docs/…` runbook (verified present) |
 | *(protected)* MinIO port-forward prerequisite | — | **kept inline**, never moved |
 | *(protected)* all `dc`/`secret-bucket` commands | — | **kept inline**, verbatim |

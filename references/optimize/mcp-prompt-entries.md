@@ -28,7 +28,7 @@ eval_rules: >                              # the rubric, shared across versions
   Grade on: task fit (guide is genuinely beginner-oriented), completeness
   (covers install → first success), and token cost. Weighted; pass 0.8.
 
-eval_dataset:                              # inline now; future codefre.sh links
+eval_dataset:                              # inline now; future hosted-dataset links
   - id: first-run
     input: "Write the getting-started section for a CLI a non-dev will install."
     expect: "Prereqs, copy-paste install, a first command with expected output, a next step."
